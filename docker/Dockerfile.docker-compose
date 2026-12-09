@@ -1,0 +1,1 @@
+FROM ghcr.io/dependabot/dependabot-updater-docker-compose:v2.0.20261207155327@sha256:d6e9ba1e3c790ef92ec0fb838cf80535ab2d7c55faad45bf6f2b222b2285507e

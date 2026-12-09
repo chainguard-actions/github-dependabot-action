@@ -1,18 +1,55 @@
-# github/dependabot-action
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/7659/174594540-5e29e523-396a-465b-9a6e-6cab5b15a568.svg#gh-light-mode-only" alt="Dependabot" width="336">
+  <img src="https://user-images.githubusercontent.com/7659/174594559-0b3ddaa7-e75b-4f10-9dee-b51431a9fd4c.svg#gh-dark-mode-only" alt="Dependabot" width="336">
+</p>
 
-Runs dependabot-updater in Actions
+# Updater Action
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/github/dependabot-action](https://github.com/github/dependabot-action).
+**Name:** `github/dependabot-action`
 
-## Versions
+Runs Dependabot workloads via GitHub Actions.
 
-| Version | Tag | Upstream commit | Hardening report |
-|---------|-----|-----------------|------------------|
-| v2.33.0 | [`v2.33.0`](https://github.com/chainguard-actions/github-dependabot-action/tree/v2.33.0) | [`0facf34`](https://github.com/github/dependabot-action/commit/0facf342d00d16139e9cb9baf3cf5716b7135194) | [`HARDENING.md`](https://github.com/chainguard-actions/github-dependabot-action/blob/v2.33.0/HARDENING.md) |
-| v3.0.0 | [`v3.0.0`](https://github.com/chainguard-actions/github-dependabot-action/tree/v3.0.0) | [`032bfdf`](https://github.com/github/dependabot-action/commit/032bfdfbc69936622cdbe46887c2a4e299162b25) | [`HARDENING.md`](https://github.com/chainguard-actions/github-dependabot-action/blob/v3.0.0/HARDENING.md) |
-| v3.1.0 | [`v3.1.0`](https://github.com/chainguard-actions/github-dependabot-action/tree/v3.1.0) | [`f8edcdc`](https://github.com/github/dependabot-action/commit/f8edcdc62c259060580b61b15328cb76c81f3a9b) | [`HARDENING.md`](https://github.com/chainguard-actions/github-dependabot-action/blob/v3.1.0/HARDENING.md) |
-| v3.2.0 | [`v3.2.0`](https://github.com/chainguard-actions/github-dependabot-action/tree/v3.2.0) | [`c89b34c`](https://github.com/github/dependabot-action/commit/c89b34c2902ced775b36011dcc9a1aec1d14b760) | [`HARDENING.md`](https://github.com/chainguard-actions/github-dependabot-action/blob/v3.2.0/HARDENING.md) |
-| v3.3.0 | [`v3.3.0`](https://github.com/chainguard-actions/github-dependabot-action/tree/v3.3.0) | [`4136362`](https://github.com/github/dependabot-action/commit/4136362d1f18d11898a40eeb1c97bf11816b7488) | [`HARDENING.md`](https://github.com/chainguard-actions/github-dependabot-action/blob/v3.3.0/HARDENING.md) |
+## Usage Instructions
+
+This action is used by the Dependabot [version][docs-version-updates] and [security][docs-security-updates] features in GitHub.com. It does not support being used in workflow files directly.
+
+## Manually upgrading `dependabot-action` on GitHub Enterprise Server (GHES)
+
+To manually upgrade `dependabot-action` on your [GitHub Enterprise Server (GHES)](https://github.com/enterprise), follow [these instructions](https://docs.github.com/en/enterprise-server/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/manually-syncing-actions-from-githubcom).
+**Warning:** The current release of `dependabot-action` only guarantees backwards compatibility with the [currently supported GHES versions](https://docs.github.com/en/enterprise-server/admin/all-releases). Once a GHES version is deprecated, future versions of `dependabot-action` may introduce incompatible changes.
+
+## Steps required to merge/deploy a PR
+1. Make changes to the PR
+2. Run the following commands:
+```bash
+npm run lint-check
+npm run format-check -- --write
+npm run test
+```
+
+```
+nvm install;nvm use;npm clean-install;npm ci;npm run package
+```
+Note: If you do not execute the above step ☝️ and commit the code then CI will fail with the below error:
+```bash
+Run script/check-diff
+Detected uncommitted changes after build:
+diff --git a/dist/main.js b/dist/main.js
+index c09ccea..8f50b37 100644
+Binary files a/dist/main.js and b/dist/main.js differ
+```
+
+3. Commit and push the code changes
+4. Once PR is approved simply merge the PR. This will cause the PR to be deployed to production
+
+## Issues
+
+If you have any problems with Dependabot, please [open an issue][code-dependabot-core-new-issue] on [dependabot/dependabot-core][code-dependabot-core] or contact GitHub Support.
+
+[code-dependabot-core]: https://github.com/dependabot/dependabot-core/
+[code-dependabot-core-new-issue]: https://github.com/dependabot/dependabot-core/issues/new
+[docs-version-updates]: https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/about-dependabot-version-updates
+[docs-security-updates]: https://docs.github.com/en/code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/about-dependabot-security-updates
 
 ## Privacy
 
