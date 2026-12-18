@@ -4,8 +4,13 @@
   "version": "v3.4.0",
   "commit_sha": "8bb9eef787ab6f24cf67c1a245c73b60f360e84f",
   "url": "https://github.com/github/dependabot-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2"
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/github/dependabot-action/v3.4.0/sha256-5cd2adb16799a336f9752d3135a0d5a016e5ae5b996c30450741d26230aad17c.tar.gz",
+    "sha256": "5cd2adb16799a336f9752d3135a0d5a016e5ae5b996c30450741d26230aad17c",
+    "size_bytes": 1264975
+  }
 }
